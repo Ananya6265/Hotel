@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { addRoomAPI, getRoomsAPI, deleteRoomAPI } from "../services/allAPI";
+import { addRoomAPI, getRoomsAPI,  } from "../services/allAPI";
 import { toast } from "react-toastify";
 
 function AddCard() {
@@ -42,18 +42,7 @@ function AddCard() {
     }
   };
 
-  const handleDelete = async (id) => {
-    if (!window.confirm("Are you sure you want to delete this room?")) return;
-
-    try {
-      await deleteRoomAPI(id);
-      setCards(cards.filter((card) => card._id !== id));
-      toast.success("Room deleted successfully");
-    } catch (err) {
-      toast.error("Failed to delete room");
-    }
-  };
-
+ 
   return (
     <div className="container mt-5">
 
