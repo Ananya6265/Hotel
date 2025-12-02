@@ -1,26 +1,30 @@
 import axios from "axios";
 
-const commonAPI = async (method, url, data = null, token = null, isFormData = false) => {
-  try {
-    const headers = isFormData
-      ? { "Content-Type": "multipart/form-data" }
-      : { "Content-Type": "application/json" };
+const commonAPI = async (httpMethod, url, reqBody, auth = false, extraHeaders = {}) => {
+  const defaultHeaders = {
+    "Content-Type": "application/json",
+  };
 
+  if (auth) {
+    const token = localStorage.getItem("token"); 
     if (token) {
-      headers["Authorization"] = `Bearer ${token}`;
+      defaultHeaders["Authorization"] = `Bearer ${token}`;
     }
+  }
 
-   const response = await axios({
-  method,
-  url,
-  data: method.toLowerCase() !== "get" ? data : null,
-  params: method.toLowerCase() === "get" ? data : null,
-  headers,
-});
+  const headers = { ...defaultHeaders, ...extraHeaders };
 
-    return response; 
+  try {
+    const response = await axios({
+      method: httpMethod,
+      url,
+      data: reqBody,
+      headers,
+    });
+
+    return response;
   } catch (error) {
-    throw error.response || { message: error.message };
+    return error.response;
   }
 };
 

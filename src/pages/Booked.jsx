@@ -1,11 +1,12 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import Navbar from "../components/Navbar";
 
 function Booked() {
-  const [bookings, setBookings] = useState([
-    { id: 1, name: "John Doe", rooms: 2 },
-    { id: 2, name: "Jane Smith", rooms: 1 },
-    { id: 3, name: "Alice Johnson", rooms: 3 },
+  const [bookings] = useState([
+    { id: 1, name: "John Doe", rooms: 2, status: "Booked" },
+    { id: 2, name: "Jane Smith", rooms: 1, status: "Cancelled" },
+    { id: 3, name: "Alice Johnson", rooms: 3, status: "Booked" },
+    { id: 4, name: "Samuel Green", rooms: 1, status: "Cancelled" },
   ]);
 
   return (
@@ -41,7 +42,7 @@ function Booked() {
               margin: "0 auto",
             }}
           >
-            See all the rooms booked by guests at International Hotel Raynott.
+            See booked and cancelled rooms.
           </p>
         </div>
 
@@ -55,20 +56,32 @@ function Booked() {
           }}
         >
           <table
-            className="table table-striped"
-            style={{ minWidth: "400px", textAlign: "center" }}
+            className="table table-bordered"
+            style={{ minWidth: "500px", textAlign: "center" }}
           >
             <thead style={{ backgroundColor: "#003366", color: "white" }}>
               <tr>
                 <th>Name</th>
-                <th>Rooms Booked</th>
+                <th>Rooms</th>
+                <th>Status</th>
               </tr>
             </thead>
+
             <tbody>
               {bookings.map((b) => (
                 <tr key={b.id}>
                   <td>{b.name}</td>
                   <td>{b.rooms}</td>
+                  <td>
+                    <span
+                      className={`badge ${
+                        b.status === "Booked" ? "bg-success" : "bg-danger"
+                      }`}
+                      style={{ padding: "8px 12px", fontSize: "14px" }}
+                    >
+                      {b.status}
+                    </span>
+                  </td>
                 </tr>
               ))}
             </tbody>

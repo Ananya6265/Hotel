@@ -122,7 +122,6 @@ export default function Booking() {
               />
             </div>
 
-            {/* Number of Members */}
             <div className="mb-4">
               <label className="form-label fw-semibold">
                 Number of Members

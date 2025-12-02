@@ -57,7 +57,7 @@ export default function Navbar() {
 
            <li className="nav-item">
                 <Link className="nav-link fw-bold text-light mx-2" to="/booked">
-                  Book
+                  Booking
                 </Link>
               </li>
             
